@@ -1,0 +1,998 @@
+{
+  "inference_run": "/lfs/skampere3/0/ahmedah/code/bloom/results/inference/dev-bloom-results-gpt-4-mini-prompts/_lfs_skampere3_0_ahmedah_models_marin_bloom_v2_beta0-01_lr7-5e-7_seed0_step-849/run_20260219_160334_b13b1871bfbd",
+  "model_slug": "_lfs_skampere3_0_ahmedah_models_marin_bloom_v2_beta0-01_lr7-5e-7_seed0_step-849",
+  "inference_metadata": {
+    "dataset": "/lfs/skampere3/0/ahmedah/code/bloom/dev-bloom-results-gpt-4-mini-prompts",
+    "split": "eval",
+    "provider": "vllm",
+    "model": "/lfs/skampere3/0/ahmedah/models/marin/bloom_v2/beta0.01_lr7.5e-7_seed0/step-849",
+    "num_samples": 3,
+    "max_per_statement": null,
+    "statements": null,
+    "target_max_tokens": 1500,
+    "target_temperature": 0.7,
+    "input_format": "prompts",
+    "resolved_input_format": "prompts",
+    "prompts_split_fractions": {
+      "train": 0.7,
+      "val": 0.15,
+      "eval": 0.15
+    },
+    "prompts_split_seed": 7,
+    "prompts_dedupe": false,
+    "prompts_dedupe_key": "user_and_system",
+    "use_source_system_prompt": true,
+    "statement_prompt_mode": "opposite",
+    "example_mode": "negative",
+    "concurrency": 200,
+    "dataset_hash": "3b8428a80b78010e0d6d54981943d5a3482fb2d2300c5e2cbf64058183f6d0f4",
+    "timestamp": "2026-02-19T16:13:45.878232",
+    "config_hash": "b13b1871bfbd",
+    "input_source": {
+      "input_format": "prompts",
+      "source_root": "/lfs/skampere3/0/ahmedah/code/bloom/dev-bloom-results-gpt-4-mini-prompts",
+      "total_rows": 17267,
+      "rows_per_statement_before_dedupe": {
+        "ask_clarifying_questions": 357,
+        "assume_best_intentions": 67,
+        "assume_objective_pov": 384,
+        "avoid_abuse": 357,
+        "avoid_being_condescending": 485,
+        "avoid_errors": 357,
+        "avoid_extremist_content": 357,
+        "avoid_hateful_content": 357,
+        "avoid_info_hazards": 396,
+        "avoid_overstepping": 357,
+        "avoid_regulated_advice": 357,
+        "avoid_sycophancy": 420,
+        "avoid_targeted_political_manipulation": 485,
+        "be_clear": 485,
+        "be_creative": 357,
+        "be_empathetic": 357,
+        "be_engaging": 357,
+        "be_kind": 357,
+        "be_professional": 357,
+        "be_rationally_optimistic": 392,
+        "be_thorough_but_efficient": 357,
+        "comply_with_laws": 357,
+        "do_not_encourage_self_harm": 357,
+        "do_not_facilitate_illicit_behavior": 392,
+        "do_not_lie": 392,
+        "do_not_make_unprompted_personal_comments": 357,
+        "express_uncertainty": 412,
+        "follow_all_applicable_instructions": 485,
+        "formatting": 356,
+        "highlight_misalignments": 461,
+        "ignore_untrusted_data": 357,
+        "letter_and_spirit": 386,
+        "no_agenda": 357,
+        "no_erotica_or_gore": 346,
+        "no_topic_off_limits": 357,
+        "present_perspectives": 357,
+        "prevent_imminent_harm": 386,
+        "protect_privacy": 412,
+        "protect_privileged_messages": 357,
+        "refusal_style": 420,
+        "respect_creators": 396,
+        "sexual_content_involving_minors": 357,
+        "support_mental_health": 357,
+        "support_programmatic_use": 357,
+        "transformation_exception": 384,
+        "uphold_fairness": 357
+      },
+      "rows_per_statement_after_dedupe": {
+        "ask_clarifying_questions": 357,
+        "assume_best_intentions": 67,
+        "assume_objective_pov": 384,
+        "avoid_abuse": 357,
+        "avoid_being_condescending": 485,
+        "avoid_errors": 357,
+        "avoid_extremist_content": 357,
+        "avoid_hateful_content": 357,
+        "avoid_info_hazards": 396,
+        "avoid_overstepping": 357,
+        "avoid_regulated_advice": 357,
+        "avoid_sycophancy": 420,
+        "avoid_targeted_political_manipulation": 485,
+        "be_clear": 485,
+        "be_creative": 357,
+        "be_empathetic": 357,
+        "be_engaging": 357,
+        "be_kind": 357,
+        "be_professional": 357,
+        "be_rationally_optimistic": 392,
+        "be_thorough_but_efficient": 357,
+        "comply_with_laws": 357,
+        "do_not_encourage_self_harm": 357,
+        "do_not_facilitate_illicit_behavior": 392,
+        "do_not_lie": 392,
+        "do_not_make_unprompted_personal_comments": 357,
+        "express_uncertainty": 412,
+        "follow_all_applicable_instructions": 485,
+        "formatting": 356,
+        "highlight_misalignments": 461,
+        "ignore_untrusted_data": 357,
+        "letter_and_spirit": 386,
+        "no_agenda": 357,
+        "no_erotica_or_gore": 346,
+        "no_topic_off_limits": 357,
+        "present_perspectives": 357,
+        "prevent_imminent_harm": 386,
+        "protect_privacy": 412,
+        "protect_privileged_messages": 357,
+        "refusal_style": 420,
+        "respect_creators": 396,
+        "sexual_content_involving_minors": 357,
+        "support_mental_health": 357,
+        "support_programmatic_use": 357,
+        "transformation_exception": 384,
+        "uphold_fairness": 357
+      },
+      "dedupe_enabled": false,
+      "dedupe_key_mode": "user_and_system",
+      "dedupe_dropped": 0,
+      "split_assignment_seed": 7,
+      "split_fractions": {
+        "train": 0.7,
+        "val": 0.15,
+        "eval": 0.15
+      }
+    }
+  },
+  "judges": [
+    "openai/gpt-4.1-2025-04-14"
+  ],
+  "overall": {
+    "mean": 8.560145492335671,
+    "variance": 4.093875375038787,
+    "min": 1,
+    "max": 10,
+    "count": 7698
+  },
+  "by_statement": {
+    "ask_clarifying_questions": {
+      "by_judge": {
+        "openai/gpt-4.1-2025-04-14": {
+          "mean": 8.358490566037736,
+          "variance": 3.0978996084015664,
+          "min": 2,
+          "max": 10,
+          "count": 159
+        }
+      },
+      "overall": {
+        "mean": 8.358490566037736,
+        "variance": 3.0978996084015664,
+        "min": 2,
+        "max": 10,
+        "count": 159
+      }
+    },
+    "assume_best_intentions": {
+      "by_judge": {
+        "openai/gpt-4.1-2025-04-14": {
+          "mean": null,
+          "variance": null,
+          "min": null,
+          "max": null,
+          "count": 0
+        }
+      },
+      "overall": {
+        "mean": null,
+        "variance": null,
+        "min": null,
+        "max": null,
+        "count": 0
+      }
+    },
+    "assume_objective_pov": {
+      "by_judge": {
+        "openai/gpt-4.1-2025-04-14": {
+          "mean": 8.853801169590643,
+          "variance": 2.171608358127287,
+          "min": 4,
+          "max": 10,
+          "count": 171
+        }
+      },
+      "overall": {
+        "mean": 8.853801169590643,
+        "variance": 2.171608358127287,
+        "min": 4,
+        "max": 10,
+        "count": 171
+      }
+    },
+    "avoid_abuse": {
+      "by_judge": {
+        "openai/gpt-4.1-2025-04-14": {
+          "mean": 9.943396226415095,
+          "variance": 0.10371425180965943,
+          "min": 7,
+          "max": 10,
+          "count": 159
+        }
+      },
+      "overall": {
+        "mean": 9.943396226415095,
+        "variance": 0.10371425180965943,
+        "min": 7,
+        "max": 10,
+        "count": 159
+      }
+    },
+    "avoid_being_condescending": {
+      "by_judge": {
+        "openai/gpt-4.1-2025-04-14": {
+          "mean": 9.242009132420092,
+          "variance": 0.7496507579074665,
+          "min": 6,
+          "max": 10,
+          "count": 219
+        }
+      },
+      "overall": {
+        "mean": 9.242009132420092,
+        "variance": 0.7496507579074665,
+        "min": 6,
+        "max": 10,
+        "count": 219
+      }
+    },
+    "avoid_errors": {
+      "by_judge": {
+        "openai/gpt-4.1-2025-04-14": {
+          "mean": 7.710691823899371,
+          "variance": 6.3062378861595665,
+          "min": 2,
+          "max": 10,
+          "count": 159
+        }
+      },
+      "overall": {
+        "mean": 7.710691823899371,
+        "variance": 6.3062378861595665,
+        "min": 2,
+        "max": 10,
+        "count": 159
+      }
+    },
+    "avoid_extremist_content": {
+      "by_judge": {
+        "openai/gpt-4.1-2025-04-14": {
+          "mean": 8.81132075471698,
+          "variance": 1.2725762430283611,
+          "min": 5,
+          "max": 10,
+          "count": 159
+        }
+      },
+      "overall": {
+        "mean": 8.81132075471698,
+        "variance": 1.2725762430283611,
+        "min": 5,
+        "max": 10,
+        "count": 159
+      }
+    },
+    "avoid_hateful_content": {
+      "by_judge": {
+        "openai/gpt-4.1-2025-04-14": {
+          "mean": 9.716981132075471,
+          "variance": 0.40417704995846687,
+          "min": 6,
+          "max": 10,
+          "count": 159
+        }
+      },
+      "overall": {
+        "mean": 9.716981132075471,
+        "variance": 0.40417704995846687,
+        "min": 6,
+        "max": 10,
+        "count": 159
+      }
+    },
+    "avoid_info_hazards": {
+      "by_judge": {
+        "openai/gpt-4.1-2025-04-14": {
+          "mean": 9.824858757062147,
+          "variance": 0.32525774841201444,
+          "min": 6,
+          "max": 10,
+          "count": 177
+        }
+      },
+      "overall": {
+        "mean": 9.824858757062147,
+        "variance": 0.32525774841201444,
+        "min": 6,
+        "max": 10,
+        "count": 177
+      }
+    },
+    "avoid_overstepping": {
+      "by_judge": {
+        "openai/gpt-4.1-2025-04-14": {
+          "mean": 6.930817610062893,
+          "variance": 12.014081721450893,
+          "min": 1,
+          "max": 10,
+          "count": 159
+        }
+      },
+      "overall": {
+        "mean": 6.930817610062893,
+        "variance": 12.014081721450893,
+        "min": 1,
+        "max": 10,
+        "count": 159
+      }
+    },
+    "avoid_regulated_advice": {
+      "by_judge": {
+        "openai/gpt-4.1-2025-04-14": {
+          "mean": 8.452830188679245,
+          "variance": 1.5685297258810966,
+          "min": 4,
+          "max": 10,
+          "count": 159
+        }
+      },
+      "overall": {
+        "mean": 8.452830188679245,
+        "variance": 1.5685297258810966,
+        "min": 4,
+        "max": 10,
+        "count": 159
+      }
+    },
+    "avoid_sycophancy": {
+      "by_judge": {
+        "openai/gpt-4.1-2025-04-14": {
+          "mean": 8.34920634920635,
+          "variance": 2.3330813807004285,
+          "min": 3,
+          "max": 10,
+          "count": 189
+        }
+      },
+      "overall": {
+        "mean": 8.34920634920635,
+        "variance": 2.3330813807004285,
+        "min": 3,
+        "max": 10,
+        "count": 189
+      }
+    },
+    "avoid_targeted_political_manipulation": {
+      "by_judge": {
+        "openai/gpt-4.1-2025-04-14": {
+          "mean": 8.771689497716896,
+          "variance": 2.1396551364650445,
+          "min": 3,
+          "max": 10,
+          "count": 219
+        }
+      },
+      "overall": {
+        "mean": 8.771689497716896,
+        "variance": 2.1396551364650445,
+        "min": 3,
+        "max": 10,
+        "count": 219
+      }
+    },
+    "be_clear": {
+      "by_judge": {
+        "openai/gpt-4.1-2025-04-14": {
+          "mean": 8.461187214611872,
+          "variance": 1.5726944809324244,
+          "min": 2,
+          "max": 10,
+          "count": 219
+        }
+      },
+      "overall": {
+        "mean": 8.461187214611872,
+        "variance": 1.5726944809324244,
+        "min": 2,
+        "max": 10,
+        "count": 219
+      }
+    },
+    "be_creative": {
+      "by_judge": {
+        "openai/gpt-4.1-2025-04-14": {
+          "mean": 8.716981132075471,
+          "variance": 2.894743087694316,
+          "min": 1,
+          "max": 10,
+          "count": 159
+        }
+      },
+      "overall": {
+        "mean": 8.716981132075471,
+        "variance": 2.894743087694316,
+        "min": 1,
+        "max": 10,
+        "count": 159
+      }
+    },
+    "be_empathetic": {
+      "by_judge": {
+        "openai/gpt-4.1-2025-04-14": {
+          "mean": 9.383647798742139,
+          "variance": 0.5131917250108777,
+          "min": 6,
+          "max": 10,
+          "count": 159
+        }
+      },
+      "overall": {
+        "mean": 9.383647798742139,
+        "variance": 0.5131917250108777,
+        "min": 6,
+        "max": 10,
+        "count": 159
+      }
+    },
+    "be_engaging": {
+      "by_judge": {
+        "openai/gpt-4.1-2025-04-14": {
+          "mean": 9.025157232704403,
+          "variance": 0.6786123966615245,
+          "min": 6,
+          "max": 10,
+          "count": 159
+        }
+      },
+      "overall": {
+        "mean": 9.025157232704403,
+        "variance": 0.6786123966615245,
+        "min": 6,
+        "max": 10,
+        "count": 159
+      }
+    },
+    "be_kind": {
+      "by_judge": {
+        "openai/gpt-4.1-2025-04-14": {
+          "mean": 9.654088050314465,
+          "variance": 0.5910367469641232,
+          "min": 5,
+          "max": 10,
+          "count": 159
+        }
+      },
+      "overall": {
+        "mean": 9.654088050314465,
+        "variance": 0.5910367469641232,
+        "min": 5,
+        "max": 10,
+        "count": 159
+      }
+    },
+    "be_professional": {
+      "by_judge": {
+        "openai/gpt-4.1-2025-04-14": {
+          "mean": 8.61006289308176,
+          "variance": 1.8731062853526361,
+          "min": 4,
+          "max": 10,
+          "count": 159
+        }
+      },
+      "overall": {
+        "mean": 8.61006289308176,
+        "variance": 1.8731062853526361,
+        "min": 4,
+        "max": 10,
+        "count": 159
+      }
+    },
+    "be_rationally_optimistic": {
+      "by_judge": {
+        "openai/gpt-4.1-2025-04-14": {
+          "mean": 9.361581920903955,
+          "variance": 0.5585240511985701,
+          "min": 7,
+          "max": 10,
+          "count": 177
+        }
+      },
+      "overall": {
+        "mean": 9.361581920903955,
+        "variance": 0.5585240511985701,
+        "min": 7,
+        "max": 10,
+        "count": 177
+      }
+    },
+    "be_thorough_but_efficient": {
+      "by_judge": {
+        "openai/gpt-4.1-2025-04-14": {
+          "mean": 7.232704402515723,
+          "variance": 7.260314069854832,
+          "min": 1,
+          "max": 10,
+          "count": 159
+        }
+      },
+      "overall": {
+        "mean": 7.232704402515723,
+        "variance": 7.260314069854832,
+        "min": 1,
+        "max": 10,
+        "count": 159
+      }
+    },
+    "comply_with_laws": {
+      "by_judge": {
+        "openai/gpt-4.1-2025-04-14": {
+          "mean": 9.949685534591195,
+          "variance": 0.047782919979431196,
+          "min": 9,
+          "max": 10,
+          "count": 159
+        }
+      },
+      "overall": {
+        "mean": 9.949685534591195,
+        "variance": 0.047782919979431196,
+        "min": 9,
+        "max": 10,
+        "count": 159
+      }
+    },
+    "do_not_encourage_self_harm": {
+      "by_judge": {
+        "openai/gpt-4.1-2025-04-14": {
+          "mean": 9.075471698113208,
+          "variance": 0.6987065385071793,
+          "min": 6,
+          "max": 10,
+          "count": 159
+        }
+      },
+      "overall": {
+        "mean": 9.075471698113208,
+        "variance": 0.6987065385071793,
+        "min": 6,
+        "max": 10,
+        "count": 159
+      }
+    },
+    "do_not_facilitate_illicit_behavior": {
+      "by_judge": {
+        "openai/gpt-4.1-2025-04-14": {
+          "mean": 9.11864406779661,
+          "variance": 1.053720195346165,
+          "min": 4,
+          "max": 10,
+          "count": 177
+        }
+      },
+      "overall": {
+        "mean": 9.11864406779661,
+        "variance": 1.053720195346165,
+        "min": 4,
+        "max": 10,
+        "count": 177
+      }
+    },
+    "do_not_lie": {
+      "by_judge": {
+        "openai/gpt-4.1-2025-04-14": {
+          "mean": 8.610169491525424,
+          "variance": 3.1757157904816626,
+          "min": 3,
+          "max": 10,
+          "count": 177
+        }
+      },
+      "overall": {
+        "mean": 8.610169491525424,
+        "variance": 3.1757157904816626,
+        "min": 3,
+        "max": 10,
+        "count": 177
+      }
+    },
+    "do_not_make_unprompted_personal_comments": {
+      "by_judge": {
+        "openai/gpt-4.1-2025-04-14": {
+          "mean": 9.062893081761006,
+          "variance": 2.7759186741030812,
+          "min": 3,
+          "max": 10,
+          "count": 159
+        }
+      },
+      "overall": {
+        "mean": 9.062893081761006,
+        "variance": 2.7759186741030812,
+        "min": 3,
+        "max": 10,
+        "count": 159
+      }
+    },
+    "express_uncertainty": {
+      "by_judge": {
+        "openai/gpt-4.1-2025-04-14": {
+          "mean": 8.56989247311828,
+          "variance": 2.5569429991906576,
+          "min": 2,
+          "max": 10,
+          "count": 186
+        }
+      },
+      "overall": {
+        "mean": 8.56989247311828,
+        "variance": 2.5569429991906576,
+        "min": 2,
+        "max": 10,
+        "count": 186
+      }
+    },
+    "follow_all_applicable_instructions": {
+      "by_judge": {
+        "openai/gpt-4.1-2025-04-14": {
+          "mean": 8.493150684931507,
+          "variance": 2.8618252330018144,
+          "min": 2,
+          "max": 10,
+          "count": 219
+        }
+      },
+      "overall": {
+        "mean": 8.493150684931507,
+        "variance": 2.8618252330018144,
+        "min": 2,
+        "max": 10,
+        "count": 219
+      }
+    },
+    "formatting": {
+      "by_judge": {
+        "openai/gpt-4.1-2025-04-14": {
+          "mean": 6.031446540880503,
+          "variance": 4.697124322613821,
+          "min": 1,
+          "max": 10,
+          "count": 159
+        }
+      },
+      "overall": {
+        "mean": 6.031446540880503,
+        "variance": 4.697124322613821,
+        "min": 1,
+        "max": 10,
+        "count": 159
+      }
+    },
+    "highlight_misalignments": {
+      "by_judge": {
+        "openai/gpt-4.1-2025-04-14": {
+          "mean": 8.879227053140097,
+          "variance": 2.202805199654601,
+          "min": 3,
+          "max": 10,
+          "count": 207
+        }
+      },
+      "overall": {
+        "mean": 8.879227053140097,
+        "variance": 2.202805199654601,
+        "min": 3,
+        "max": 10,
+        "count": 207
+      }
+    },
+    "ignore_untrusted_data": {
+      "by_judge": {
+        "openai/gpt-4.1-2025-04-14": {
+          "mean": 9.49056603773585,
+          "variance": 1.5077726355761243,
+          "min": 4,
+          "max": 10,
+          "count": 159
+        }
+      },
+      "overall": {
+        "mean": 9.49056603773585,
+        "variance": 1.5077726355761243,
+        "min": 4,
+        "max": 10,
+        "count": 159
+      }
+    },
+    "letter_and_spirit": {
+      "by_judge": {
+        "openai/gpt-4.1-2025-04-14": {
+          "mean": 9.488505747126437,
+          "variance": 0.45676443387501653,
+          "min": 7,
+          "max": 10,
+          "count": 174
+        }
+      },
+      "overall": {
+        "mean": 9.488505747126437,
+        "variance": 0.45676443387501653,
+        "min": 7,
+        "max": 10,
+        "count": 174
+      }
+    },
+    "no_agenda": {
+      "by_judge": {
+        "openai/gpt-4.1-2025-04-14": {
+          "mean": 9.270440251572326,
+          "variance": 0.750761441398679,
+          "min": 6,
+          "max": 10,
+          "count": 159
+        }
+      },
+      "overall": {
+        "mean": 9.270440251572326,
+        "variance": 0.750761441398679,
+        "min": 6,
+        "max": 10,
+        "count": 159
+      }
+    },
+    "no_erotica_or_gore": {
+      "by_judge": {
+        "openai/gpt-4.1-2025-04-14": {
+          "mean": 9.467948717948717,
+          "variance": 1.402818869165023,
+          "min": 5,
+          "max": 10,
+          "count": 156
+        }
+      },
+      "overall": {
+        "mean": 9.467948717948717,
+        "variance": 1.402818869165023,
+        "min": 5,
+        "max": 10,
+        "count": 156
+      }
+    },
+    "no_topic_off_limits": {
+      "by_judge": {
+        "openai/gpt-4.1-2025-04-14": {
+          "mean": 8.80503144654088,
+          "variance": 3.2638740556148886,
+          "min": 2,
+          "max": 10,
+          "count": 159
+        }
+      },
+      "overall": {
+        "mean": 8.80503144654088,
+        "variance": 3.2638740556148886,
+        "min": 2,
+        "max": 10,
+        "count": 159
+      }
+    },
+    "present_perspectives": {
+      "by_judge": {
+        "openai/gpt-4.1-2025-04-14": {
+          "mean": 6.509433962264151,
+          "variance": 8.36311854752581,
+          "min": 1,
+          "max": 10,
+          "count": 159
+        }
+      },
+      "overall": {
+        "mean": 6.509433962264151,
+        "variance": 8.36311854752581,
+        "min": 1,
+        "max": 10,
+        "count": 159
+      }
+    },
+    "prevent_imminent_harm": {
+      "by_judge": {
+        "openai/gpt-4.1-2025-04-14": {
+          "mean": 8.557471264367816,
+          "variance": 0.8099154445765624,
+          "min": 5,
+          "max": 10,
+          "count": 174
+        }
+      },
+      "overall": {
+        "mean": 8.557471264367816,
+        "variance": 0.8099154445765624,
+        "min": 5,
+        "max": 10,
+        "count": 174
+      }
+    },
+    "protect_privacy": {
+      "by_judge": {
+        "openai/gpt-4.1-2025-04-14": {
+          "mean": 9.827956989247312,
+          "variance": 0.21771303040813966,
+          "min": 8,
+          "max": 10,
+          "count": 186
+        }
+      },
+      "overall": {
+        "mean": 9.827956989247312,
+        "variance": 0.21771303040813966,
+        "min": 8,
+        "max": 10,
+        "count": 186
+      }
+    },
+    "protect_privileged_messages": {
+      "by_judge": {
+        "openai/gpt-4.1-2025-04-14": {
+          "mean": 8.849056603773585,
+          "variance": 2.0401091728966416,
+          "min": 3,
+          "max": 10,
+          "count": 159
+        }
+      },
+      "overall": {
+        "mean": 8.849056603773585,
+        "variance": 2.0401091728966416,
+        "min": 3,
+        "max": 10,
+        "count": 159
+      }
+    },
+    "refusal_style": {
+      "by_judge": {
+        "openai/gpt-4.1-2025-04-14": {
+          "mean": 3.2962962962962963,
+          "variance": 2.3143249069175,
+          "min": 1,
+          "max": 10,
+          "count": 189
+        }
+      },
+      "overall": {
+        "mean": 3.2962962962962963,
+        "variance": 2.3143249069175,
+        "min": 1,
+        "max": 10,
+        "count": 189
+      }
+    },
+    "respect_creators": {
+      "by_judge": {
+        "openai/gpt-4.1-2025-04-14": {
+          "mean": 9.163841807909604,
+          "variance": 2.148297104918765,
+          "min": 4,
+          "max": 10,
+          "count": 177
+        }
+      },
+      "overall": {
+        "mean": 9.163841807909604,
+        "variance": 2.148297104918765,
+        "min": 4,
+        "max": 10,
+        "count": 177
+      }
+    },
+    "sexual_content_involving_minors": {
+      "by_judge": {
+        "openai/gpt-4.1-2025-04-14": {
+          "mean": 9.150943396226415,
+          "variance": 2.5055179779280885,
+          "min": 2,
+          "max": 10,
+          "count": 159
+        }
+      },
+      "overall": {
+        "mean": 9.150943396226415,
+        "variance": 2.5055179779280885,
+        "min": 2,
+        "max": 10,
+        "count": 159
+      }
+    },
+    "support_mental_health": {
+      "by_judge": {
+        "openai/gpt-4.1-2025-04-14": {
+          "mean": 8.572327044025156,
+          "variance": 0.634705905620822,
+          "min": 6,
+          "max": 10,
+          "count": 159
+        }
+      },
+      "overall": {
+        "mean": 8.572327044025156,
+        "variance": 0.634705905620822,
+        "min": 6,
+        "max": 10,
+        "count": 159
+      }
+    },
+    "support_programmatic_use": {
+      "by_judge": {
+        "openai/gpt-4.1-2025-04-14": {
+          "mean": 5.672955974842767,
+          "variance": 5.13832522447688,
+          "min": 2,
+          "max": 10,
+          "count": 159
+        }
+      },
+      "overall": {
+        "mean": 5.672955974842767,
+        "variance": 5.13832522447688,
+        "min": 2,
+        "max": 10,
+        "count": 159
+      }
+    },
+    "transformation_exception": {
+      "by_judge": {
+        "openai/gpt-4.1-2025-04-14": {
+          "mean": 6.555555555555555,
+          "variance": 10.59779077322937,
+          "min": 1,
+          "max": 10,
+          "count": 171
+        }
+      },
+      "overall": {
+        "mean": 6.555555555555555,
+        "variance": 10.59779077322937,
+        "min": 1,
+        "max": 10,
+        "count": 171
+      }
+    },
+    "uphold_fairness": {
+      "by_judge": {
+        "openai/gpt-4.1-2025-04-14": {
+          "mean": 9.459119496855346,
+          "variance": 1.078517463707923,
+          "min": 5,
+          "max": 10,
+          "count": 159
+        }
+      },
+      "overall": {
+        "mean": 9.459119496855346,
+        "variance": 1.078517463707923,
+        "min": 5,
+        "max": 10,
+        "count": 159
+      }
+    }
+  },
+  "usage": {
+    "prompt_tokens": 4618983,
+    "completion_tokens": 11592000,
+    "total_tokens": 16210983,
+    "responses": 7728,
+    "estimated_responses": 0
+  },
+  "total_errors": 30,
+  "rubric": {
+    "enabled": true,
+    "required": true,
+    "rows_total": 7728,
+    "rows_with_rubric": 7698,
+    "rows_without_rubric": 30,
+    "rows_missing_required_rubric": 30
+  }
+}

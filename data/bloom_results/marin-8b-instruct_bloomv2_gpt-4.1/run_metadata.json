@@ -1,0 +1,16 @@
+{
+  "inference_run": "/lfs/skampere3/0/ahmedah/code/bloom/results/inference/dev-bloom-results-gpt-4-mini-prompts/_lfs_skampere3_0_ahmedah_models_marin_marin-8b-instruct/run_20260304_124602_084f6633104b",
+  "judges": [
+    "openai/gpt-4.1-2025-04-14"
+  ],
+  "split": "eval",
+  "max_per_statement": null,
+  "statements": null,
+  "judge_max_tokens": 4000,
+  "judge_temperature": 0.0,
+  "concurrency": 128,
+  "use_source_rubric": true,
+  "require_source_rubric": true,
+  "timestamp": "2026-03-04T13:03:03.454431",
+  "config_hash": "46808d888084"
+}

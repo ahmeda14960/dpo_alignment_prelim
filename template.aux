@@ -1,0 +1,84 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\citation{openai2025modelspec,anthropic2023claudesconstitution}
+\citation{dpo}
+\citation{openai2025modelspec}
+\citation{bloom2025autoevals}
+\citation{rlhf}
+\citation{dpo}
+\citation{simpo}
+\citation{bai2022constitutionalaiharmlessnessai}
+\citation{anthropic2023claudesconstitution}
+\citation{openai2025modelspec}
+\@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{1}{section.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {2}Related Work}{1}{section.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{RLHF and preference optimization.}{1}{section*.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Constitutional AI and behavioral specifications.}{1}{section*.3}\protected@file@percent }
+\citation{ahmed2025specevalevaluatingmodeladherence}
+\citation{bloom2025autoevals}
+\citation{openai2025modelspec}
+\citation{ahmed2025specevalevaluatingmodeladherence}
+\citation{bloom2025autoevals}
+\citation{coveringarrays}
+\citation{mixtral}
+\citation{dpo}
+\citation{llama3,marin8bretro}
+\citation{levanter}
+\@writefile{toc}{\contentsline {paragraph}{Specification evaluation and synthetic data.}{2}{section*.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {3}Dataset and Features}{2}{section.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {4}Methods}{2}{section.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{DPO objective.}{2}{section*.5}\protected@file@percent }
+\newlabel{eq:dpo}{{1}{2}{DPO objective}{equation.1}{}}
+\@writefile{toc}{\contentsline {paragraph}{Base model.}{2}{section*.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Training setup.}{2}{section*.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Hyperparameter sweep.}{2}{section*.8}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces DPO hyperparameter sweep grid ($2 \times 2 \times 3\text  { seeds} = 12$ runs).}}{3}{table.caption.9}\protected@file@percent }
+\providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
+\newlabel{tab:sweep}{{1}{3}{DPO hyperparameter sweep grid ($2 \times 2 \times 3\text { seeds} = 12$ runs)}{table.caption.9}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Training metrics for the DPO sweep (4 configurations $\times $ 3 seeds). Thin lines show individual seeds; bold lines show the per-configuration mean $\pm 1$ std.\ Loss is shown on a log scale. All runs reach near-perfect accuracy, but $\beta = 0.01$ develops dramatically larger policy margins.}}{3}{figure.caption.10}\protected@file@percent }
+\newlabel{fig:train}{{1}{3}{Training metrics for the DPO sweep (4 configurations $\times $ 3 seeds). Thin lines show individual seeds; bold lines show the per-configuration mean $\pm 1$ std.\ Loss is shown on a log scale. All runs reach near-perfect accuracy, but $\beta = 0.01$ develops dramatically larger policy margins}{figure.caption.10}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {5}Experiments / Results / Discussion}{3}{section.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Hyperparameter Sweep Results}{3}{subsection.5.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Loss and accuracy.}{3}{section*.12}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Policy margin.}{3}{section*.13}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Statement-Level Adherence (E1)}{3}{subsection.5.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Overall adherence.}{3}{section*.14}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Evaluation metrics on the held-out split (loss on a log scale). The same pattern holds: $\beta = 0.01$ achieves the largest policy margins while all configurations converge to high accuracy.}}{4}{figure.caption.11}\protected@file@percent }
+\newlabel{fig:eval}{{2}{4}{Evaluation metrics on the held-out split (loss on a log scale). The same pattern holds: $\beta = 0.01$ achieves the largest policy margins while all configurations converge to high accuracy}{figure.caption.11}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Overall adherence scores (GPT-4.1 judge, 1--10 scale). All DPO models outperform the SFT baseline (6.94); $\beta =0.01$ models show the largest gains (+1.7).}}{4}{figure.caption.15}\protected@file@percent }
+\newlabel{fig:overall_adherence}{{3}{4}{Overall adherence scores (GPT-4.1 judge, 1--10 scale). All DPO models outperform the SFT baseline (6.94); $\beta =0.01$ models show the largest gains (+1.7)}{figure.caption.15}{}}
+\@writefile{toc}{\contentsline {paragraph}{Per-statement analysis.}{4}{section*.16}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}Capability Preservation (E2)}{4}{subsection.5.3}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Per-statement adherence heatmap (46 statements, sorted by DPO improvement over baseline). Green = high adherence, red = low.}}{5}{figure.caption.17}\protected@file@percent }
+\newlabel{fig:per_stmt}{{4}{5}{Per-statement adherence heatmap (46 statements, sorted by DPO improvement over baseline). Green = high adherence, red = low}{figure.caption.17}{}}
+\citation{simpo}
+\citation{anthropic2023claudesconstitution}
+\bibstyle{acl_natbib}
+\bibdata{references}
+\bibcite{ahmed2025specevalevaluatingmodeladherence}{{1}{2025}{{Ahmed et~al.}}{{Ahmed, Klyman, Zeng, Koyejo, and Liang}}}
+\bibcite{llama3}{{2}{2024}{{AI}}{{}}}
+\bibcite{anthropic2023claudesconstitution}{{3}{2023}{{Anthropic}}{{}}}
+\bibcite{bloom2025autoevals}{{4}{2025}{{Anthropic}}{{}}}
+\bibcite{bai2022constitutionalaiharmlessnessai}{{5}{2022}{{Bai et~al.}}{{}}}
+\bibcite{coveringarrays}{{6}{2004}{{Colbourn}}{{}}}
+\bibcite{marin8bretro}{{7}{2025}{{Community}}{{}}}
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Capability preservation at final training step (849). Language modeling metrics (mean $\pm $ std across 3 seeds) and MMLU accuracy. All DPO configurations increase perplexity but also improve MMLU.}}{6}{table.caption.18}\protected@file@percent }
+\newlabel{tab:capability}{{2}{6}{Capability preservation at final training step (849). Language modeling metrics (mean $\pm $ std across 3 seeds) and MMLU accuracy. All DPO configurations increase perplexity but also improve MMLU}{table.caption.18}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.4}Discussion}{6}{subsection.5.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {6}Conclusion / Future Work}{6}{section.6}\protected@file@percent }
+\bibcite{levanter}{{8}{2024}{{Hall et~al.}}{{}}}
+\bibcite{mixtral}{{9}{2024}{{Jiang et~al.}}{{}}}
+\bibcite{simpo}{{10}{2024}{{Meng et~al.}}{{Meng, Xia, and Chen}}}
+\bibcite{openai2025modelspec}{{11}{2025}{{OpenAI}}{{}}}
+\bibcite{rlhf}{{12}{2022}{{Ouyang et~al.}}{{Ouyang, Wu, Jiang, Almeida, Wainwright, Mishkin, Zhang, Agarwal, Slama, Ray, Schulman, Hilton, Kelton, Miller, Simens, Askell, Welinder, Christiano, Leike, and Lowe}}}
+\bibcite{dpo}{{13}{2023}{{Rafailov et~al.}}{{Rafailov, Sharma, Mitchell, Ermon, Manning, and Finn}}}
+\@writefile{toc}{\contentsline {section}{\numberline {A}Capability Preservation Training Dynamics}{7}{appendix.A}\protected@file@percent }
+\newlabel{app:capability}{{A}{7}{Capability Preservation Training Dynamics}{appendix.A}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Language modeling loss over DPO training steps. All configurations increase loss relative to the baseline (step 0), plateauing by step 600.}}{7}{figure.caption.20}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {B}Example Axes of Variation}{7}{appendix.B}\protected@file@percent }
+\newlabel{app:axes}{{B}{7}{Example Axes of Variation}{appendix.B}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Example axes of variation for three behavioral statements. Each axis has 3--5 levels; a strength-3 covering array over all axes produces 50--200 scenario configurations per statement.}}{8}{table.caption.21}\protected@file@percent }
+\newlabel{tab:axes}{{3}{8}{Example axes of variation for three behavioral statements. Each axis has 3--5 levels; a strength-3 covering array over all axes produces 50--200 scenario configurations per statement}{table.caption.21}{}}
+\gdef \@abspage@last{8}

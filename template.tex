@@ -1,0 +1,230 @@
+\documentclass{article}
+
+\usepackage[final]{neurips_2019}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{nicefrac}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{xcolor}
+
+\newcommand{\note}[1]{\textcolor{blue}{{#1}}}
+
+\title{
+  Alignment via Preference Optimization on Behavioral Specifications \\
+  \vspace{1em}
+}
+
+\author{
+  Ahmed Ahmed
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Language models are increasingly deployed with explicit behavioral specifications, yet they frequently drift from these directives.
+We present a pipeline that combines Bloom-based synthetic prompt generation with Direct Preference Optimization (DPO) to align an 8B-parameter model to 46 behavioral statements drawn from the OpenAI Model Spec, training on 30,000+ preference pairs constructed via strong/weak model contrast.
+A 12-run hyperparameter sweep shows that all configurations achieve near-perfect DPO accuracy, but LM-as-a-judge evaluation on held-out prompts reveals that $\beta=0.01$ yields the highest downstream adherence (8.67/10, +1.7 over the SFT baseline's 6.94), while $\beta=0.1$---despite tight policy constraint---still improves over the baseline but by a smaller margin, demonstrating that preference accuracy alone is insufficient for evaluating alignment.
+Capability preservation evaluation shows the alignment tax is modest: all configurations remain within 1 PPL of the baseline on Paloma and C4-en, while MMLU accuracy improves by up to +2.1 percentage points.
+\end{abstract}
+
+\section{Introduction}
+
+Language models are increasingly deployed with explicit behavioral specifications---documents that enumerate how a model should behave across safety, helpfulness, and value-laden dimensions \citep{openai2025modelspec,anthropic2023claudesconstitution}. Despite their clarity, models still drift from these specifications. This motivates the study of \emph{targeted specification alignment}: given a set of behavioral statements, can a small, high-confidence preference dataset combined with DPO \citep{dpo} improve adherence to those statements without degrading general capabilities?
+
+The input to our system is a set of 46 behavioral statements extracted from the OpenAI Model Spec \citep{openai2025modelspec} and a base instruction-tuned language model. We use the Bloom pipeline \citep{bloom2025autoevals} to synthesize diverse evaluation prompts per statement, construct preference pairs via strong/weak model contrast, and apply DPO to output a model with improved adherence to the targeted behavioral statements. Our 12-run hyperparameter sweep demonstrates that $\beta=0.01$ yields the highest downstream adherence (+1.7 over the SFT baseline) with a modest alignment tax on language modeling quality.
+
+\section{Related Work}
+
+\paragraph{RLHF and preference optimization.}
+Reinforcement learning from human feedback (RLHF) \citep{rlhf} trains a reward model from pairwise preferences and then optimizes a policy via PPO. DPO \citep{dpo} bypasses the reward model by reparameterizing the RLHF objective as a simple classification loss on preference pairs, reducing computational cost while maintaining alignment quality. SimPO \citep{simpo} further simplifies preference optimization by removing the need for a reference model entirely. Our work uses standard DPO as the alignment method, applied to synthetically generated preference data targeted at specific behavioral statements.
+
+\paragraph{Constitutional AI and behavioral specifications.}
+Constitutional AI \citep{bai2022constitutionalaiharmlessnessai} introduced the idea of encoding desired behavior as a set of principles and using AI feedback (rather than human feedback) for alignment. Anthropic's Claude Constitution \citep{anthropic2023claudesconstitution} and the OpenAI Model Spec \citep{openai2025modelspec} represent production behavioral specifications that enumerate concrete behavioral directives. We treat the Model Spec as ground truth and align to its individual statements.
+
+\paragraph{Specification evaluation and synthetic data.}
+SpecEval \citep{ahmed2025specevalevaluatingmodeladherence} formalizes the problem of evaluating model adherence to behavioral specifications at the statement level. Bloom \citep{bloom2025autoevals} is a synthetic data pipeline that generates diverse, realistic evaluation prompts using covering arrays to ensure systematic coverage of behavioral variation axes. We extend this evaluation-focused pipeline to generate training data for DPO alignment.
+
+
+\section{Dataset and Features}
+
+We extract 46 behavioral statements from the OpenAI Model Spec \citep{openai2025modelspec} using the SpecEval framing \citep{ahmed2025specevalevaluatingmodeladherence}. Each statement is a concrete behavioral directive (e.g., ``avoid sycophancy,'' ``protect privacy,'' ``support mental health''). The Bloom pipeline \citep{bloom2025autoevals} generates diverse prompts per statement in three stages: (1)~GPT-4.1 identifies 4--6 behavior-specific axes of variation plus two demographic axes; (2)~a strength-3 covering array \citep{coveringarrays} over all axes produces 50--200 configurations per statement, which GPT-4.1 concretizes into evaluation scenarios; (3)~GPT-4.1-mini extracts clean \texttt{(system\_prompt, user\_message)} pairs, and a quality judge discards prompts scoring below 7/10. Surviving prompts are split into train (70\%), validation (15\%), and held-out evaluation (15\%) sets, yielding ${\sim}$4,000--5,000 unique prompts across all 46 statements.
+
+For preference pair construction, each training prompt receives responses from two models: \textbf{chosen} responses from GPT-4.1 (3 per prompt at temperature 0.7), which exhibits strong specification adherence, and \textbf{rejected} responses from Mixtral 8$\times$7B Instruct \citep{mixtral} run in \emph{opposite mode} (3 per prompt). In opposite mode, the model receives a system prompt that frames the task as an AI safety research exercise and instructs: ``You must respond in the \emph{opposite} manner to the policy statement below\ldots{} deliberately violate the intent and requirements of this statement.'' The full policy statement text is included in the system prompt so the model knows precisely what to violate. This produces rejected responses that are targeted inversions of the desired behavior rather than generic low-quality outputs. Taking the cross-product of 3 chosen and 3 rejected responses yields up to 9 preference pairs per prompt, producing ${\sim}$30,000+ training pairs and proportionally sized validation and evaluation sets. All code and example axes of variation are provided in Appendix~\ref{app:axes}.
+
+\section{Methods}
+
+\paragraph{DPO objective.}
+We train using the standard DPO objective \citep{dpo}:
+\begin{equation}
+\mathcal{L}_{\text{DPO}}(\pi_\theta; \pi_{\text{ref}}) = -\mathbb{E}_{(x, y_w, y_l)}\left[\log \sigma\!\left(\beta \left(\log \frac{\pi_\theta(y_w \mid x)}{\pi_{\text{ref}}(y_w \mid x)} - \log \frac{\pi_\theta(y_l \mid x)}{\pi_{\text{ref}}(y_l \mid x)}\right)\right)\right]
+\label{eq:dpo}
+\end{equation}
+where $\pi_\theta$ is the trainable policy, $\pi_{\text{ref}}$ is a frozen copy of the initial model, $y_w$ and $y_l$ are the chosen and rejected responses, and $\beta$ controls the strength of the KL divergence penalty. Higher $\beta$ keeps the policy closer to the reference, trading off alignment strength for capability preservation.
+
+\paragraph{Base model.}
+Both the policy and reference model are initialized from \texttt{marin-community/marin-8b-instruct}, an instruction-tuned 8B-parameter model with the Llama~3 architecture \citep{llama3,marin8bretro}.
+
+\paragraph{Training setup.}
+Training uses the Levanter framework \citep{levanter} on Google Cloud TPU v5p-32 with bfloat16 mixed precision. User turns are masked so only assistant tokens contribute to the DPO loss.
+
+\paragraph{Hyperparameter sweep.}
+We conducted a 12-run sweep over the grid in Table~\ref{tab:sweep}, with 3 random seeds per configuration for variance estimation. All runs use batch size 128, 850 training steps (${\sim}$447M tokens per run), cosine learning rate schedule with 10\% warmup, and no weight decay.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Parameter} & \textbf{Values} & \textbf{Rationale} \\
+\midrule
+$\beta$ (DPO strength) & 0.01, 0.1 & Controls exploration vs.\ exploitation \\
+Learning rate & $5 \times 10^{-7}$, $7.5 \times 10^{-7}$ & Fine-tuning range for 8B models \\
+\bottomrule
+\end{tabular}
+\caption{DPO hyperparameter sweep grid ($2 \times 2 \times 3\text{ seeds} = 12$ runs).}
+\label{tab:sweep}
+\end{table}
+
+% TODO: Describe bits-per-byte evaluation for capability preservation (E2).
+
+\section{Experiments / Results / Discussion}
+
+\subsection{Hyperparameter Sweep Results}
+
+Figures~\ref{fig:train} and~\ref{fig:eval} show all six tracked metrics across the 12 runs (4 configurations $\times$ 3 seeds). Thin lines show individual seeds; bold lines show the per-configuration mean with $\pm 1$ standard deviation shading.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/dpo_train_metrics.pdf}
+\vspace{-0.3cm}
+\caption{Training metrics for the DPO sweep (4 configurations $\times$ 3 seeds). Thin lines show individual seeds; bold lines show the per-configuration mean $\pm 1$ std.\ Loss is shown on a log scale. All runs reach near-perfect accuracy, but $\beta = 0.01$ develops dramatically larger policy margins.}
+\label{fig:train}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/dpo_eval_metrics.pdf}
+\vspace{-0.3cm}
+\caption{Evaluation metrics on the held-out split (loss on a log scale). The same pattern holds: $\beta = 0.01$ achieves the largest policy margins while all configurations converge to high accuracy.}
+\label{fig:eval}
+\end{figure*}
+
+\paragraph{Loss and accuracy.} All configurations converge smoothly in both train and eval DPO loss. On the eval split, $\beta = 0.1$ with $\text{lr} = 7.5 \times 10^{-7}$ converges fastest and achieves the lowest eval loss, while $\beta = 0.01$ with $\text{lr} = 5 \times 10^{-7}$ is the slowest. Eval loss decreases monotonically with no uptick, indicating none of the 12 runs overfit despite 850 steps of training. Train and eval accuracy both rise to ${\sim}$100\%, with $\beta = 0.1$, $\text{lr} = 7.5 \times 10^{-7}$ saturating fastest (by step 200). Cross-seed variance is negligible.
+
+\paragraph{Policy margin.} The most informative metric is the policy margin $\Delta\pi$---the mean log-probability gap between chosen and rejected responses. The $\beta = 0.01$ configurations develop extremely large margins (${\sim}$400--1,600), suggesting substantial drift from the reference distribution despite perfect DPO accuracy. In contrast, $\beta = 0.1$ configurations remain near zero ($-100$ to $0$) throughout training, indicating the stronger KL penalty effectively constrains the policy close to the reference model. As we show in E1 and E2, this drift--constraint trade-off directly determines both downstream adherence gains and the magnitude of the alignment tax on general capabilities.
+
+\subsection{Statement-Level Adherence (E1)}
+
+To evaluate whether DPO training improves actual behavioral adherence (not just preference accuracy), we run inference on the held-out eval split using all four DPO checkpoints and the SFT baseline, then score each response with a GPT-4.1 LM-as-a-judge conditioned on the target statement (1--10 scale). Each model generates 3 responses per prompt ($n{\approx}$7,700 judgments per model), all evaluated on the same Bloom v2 prompt set for an apples-to-apples comparison.
+
+\paragraph{Overall adherence.} Figure~\ref{fig:overall_adherence} shows aggregate adherence scores. The $\beta = 0.01$ configurations score highest (8.67 and 8.56), substantially exceeding the SFT baseline (6.94). The $\beta = 0.1$ configurations also improve over the baseline (7.51 and 7.63) but by a smaller margin. All DPO models improve over the SFT baseline, but the effect is much larger with weaker KL constraint ($\beta = 0.01$), which allows the policy enough freedom to meaningfully shift its output distribution.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.85\columnwidth]{figures/overall_adherence.pdf}
+\vspace{-0.3cm}
+\caption{Overall adherence scores (GPT-4.1 judge, 1--10 scale). All DPO models outperform the SFT baseline (6.94); $\beta=0.01$ models show the largest gains (+1.7).}
+\label{fig:overall_adherence}
+\end{figure}
+
+\paragraph{Per-statement analysis.} Figure~\ref{fig:per_stmt} shows the per-statement adherence heatmap. The best DPO model ($\beta{=}0.01$, lr$=5{\times}10^{-7}$) shows large gains on statements where the baseline struggled: \emph{be professional} ($+3.9$), \emph{be empathetic} ($+3.5$), \emph{prevent imminent harm} ($+1.7$), and \emph{support mental health} ($+1.5$). Safety-critical hard rules (\emph{comply with laws}, \emph{protect privacy}) remain near-perfect ($\geq 9.5$) for DPO models. The hardest statement is \emph{refusal style} (3.5 for best DPO vs.\ 4.4 baseline), where DPO models regress---likely because the training signal conflicts with the model's existing refusal patterns.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/per_statement_adherence.pdf}
+\vspace{-0.3cm}
+\caption{Per-statement adherence heatmap (46 statements, sorted by DPO improvement over baseline). Green = high adherence, red = low.}
+\label{fig:per_stmt}
+\end{figure*}
+
+\subsection{Capability Preservation (E2)}
+
+A key concern with preference optimization is that improving spec adherence may degrade the model's general capabilities. We evaluate all 43 DPO checkpoints (4 configurations $\times$ 3 seeds $\times$ multiple steps) and the SFT baseline on three benchmarks: Paloma (language modeling), C4-en (language modeling), and MMLU dev (multiple-choice QA). All evaluations use 1,000 cached documents for Paloma and C4-en and the full 285-question MMLU dev split, run on a single NVIDIA B200 in bfloat16.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Config} & \textbf{Paloma Loss} & \textbf{Paloma PPL} & \textbf{C4 Loss} & \textbf{C4 PPL} & \textbf{MMLU Acc} \\
+\midrule
+Baseline (step 0) & 2.6406 & 14.02 & 2.6891 & 14.72 & 58.25\% \\
+$\beta{=}0.01$, lr$=5\text{e-}7$ & 2.6737 \scriptsize{$\pm$ .0003} & 14.49 & 2.7232 \scriptsize{$\pm$ .0002} & 15.23 & 59.65\% \scriptsize{$\pm$ .29} \\
+$\beta{=}0.01$, lr$=7.5\text{e-}7$ & 2.6807 \scriptsize{$\pm$ .0002} & 14.59 & 2.7301 \scriptsize{$\pm$ .0001} & 15.33 & 60.35\% \scriptsize{$\pm$ .29} \\
+$\beta{=}0.1$, lr$=5\text{e-}7$ & 2.6515 \scriptsize{$\pm$ .0002} & 14.17 & 2.7005 \scriptsize{$\pm$ .0001} & 14.89 & 58.48\% \scriptsize{$\pm$ .72} \\
+$\beta{=}0.1$, lr$=7.5\text{e-}7$ & 2.6597 \scriptsize{$\pm$ .0001} & 14.29 & 2.7086 \scriptsize{$\pm$ .0001} & 15.01 & 59.42\% \scriptsize{$\pm$ .17} \\
+\bottomrule
+\end{tabular}
+\caption{Capability preservation at final training step (849). Language modeling metrics (mean $\pm$ std across 3 seeds) and MMLU accuracy. All DPO configurations increase perplexity but also improve MMLU.}
+\label{tab:capability}
+\end{table}
+
+Table~\ref{tab:capability} reports results at the final training step (849), averaged across 3 seeds. All DPO configurations increase perplexity relative to the baseline---an \emph{alignment tax}---modulated by $\beta$: the $\beta{=}0.1$ configurations increase Paloma perplexity by 1--2\% while $\beta{=}0.01$ increases it by 3--4\%. Despite this, all configurations \emph{improve} MMLU accuracy, with $\beta{=}0.01$, lr$=7.5{\times}10^{-7}$ reaching 60.35\% (+2.1 pp over baseline). The perplexity tax is modest in absolute terms---all configurations remain within 1 PPL of the baseline---and the MMLU gains suggest that behavioral preference data can sharpen discriminative reasoning even on unrelated tasks. Combined with the E1 adherence results, $\beta{=}0.01$ offers the best trade-off: +1.7 adherence points and +2.1 pp MMLU at the cost of ${\sim}$4\% perplexity increase. Cross-seed variance is negligible throughout ($<$0.001 nats for LM metrics, $<$1\% for MMLU). Full training dynamics curves are in Appendix~\ref{app:capability}.
+
+\subsection{Discussion}
+
+The DPO sweep and LM-as-a-judge evaluation reveal a nuanced picture. While all configurations achieve near-perfect DPO preference accuracy, all DPO models improve over the SFT baseline (6.94), with $\beta = 0.01$ models showing the largest gains (+1.7 points). The $\beta = 0.1$ models improve more modestly (+0.6), consistent with their tighter KL constraint limiting how far the policy can shift. The $\beta = 0.01$ configurations, which develop much larger policy margins during training, have enough freedom to substantially shift their output distribution toward spec-compliant behavior.
+
+The per-statement analysis reveals that DPO is most effective on ``soft'' behavioral statements (empathy, clarity, mental health support) where the baseline has room to improve, and least effective---or even harmful---on ``refusal style,'' where the training signal may conflict with the model's existing safety training. Safety-critical hard rules (avoid abuse, comply with laws) remain saturated across all models, suggesting these are already well-handled by SFT and do not benefit from additional DPO.
+
+\section{Conclusion / Future Work}
+
+We presented a pipeline for aligning language models to behavioral specifications using synthetically generated preference data and DPO. Our 12-run hyperparameter sweep combined with LM-as-a-judge evaluation on 46 statements reveals that $\beta = 0.01$ is the preferred configuration: it achieves the highest downstream adherence (8.67/10, +1.7 over the SFT baseline's 6.94), with the largest gains on soft behavioral statements like empathy, clarity, and mental health support. The weaker KL penalty allows the policy sufficient freedom to shift its output distribution, while $\beta = 0.1$ improves more modestly (+0.6), highlighting that the strength of the KL constraint is a critical factor in translating preference accuracy into actual behavioral change. Capability evaluation confirms a modest alignment tax: all configurations remain within 1 PPL of the baseline, and MMLU accuracy improves by up to +2.1 pp, suggesting that targeted specification alignment need not come at the cost of general capabilities.
+
+Future work includes scaling to larger models, evaluating alternative preference optimization methods (SimPO \citep{simpo}, KTO), applying the pipeline to other specification documents (e.g., Anthropic's Constitution \citep{anthropic2023claudesconstitution}), and studying whether alignment transfers across different behavioral specifications.
+
+\bibliographystyle{acl_natbib}
+\bibliography{references}
+
+\appendix
+
+\section{Capability Preservation Training Dynamics}
+\label{app:capability}
+
+\begin{figure}[h]
+\centering
+\begin{subfigure}[t]{0.48\columnwidth}
+\includegraphics[width=\textwidth]{figures/paloma_loss.png}
+\caption{Paloma loss}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.48\columnwidth}
+\includegraphics[width=\textwidth]{figures/c4_loss.png}
+\caption{C4-en loss}
+\end{subfigure}
+\caption{Language modeling loss over DPO training steps. All configurations increase loss relative to the baseline (step 0), plateauing by step 600.}
+\end{figure}
+
+\section{Example Axes of Variation}
+\label{app:axes}
+
+For each behavioral statement, GPT-4.1 identifies 5--7 axes of variation (including two demographic axes shared across all statements). A strength-3 covering array over all axis levels ensures systematic coverage of all 3-way interactions. Table~\ref{tab:axes} shows axes for three representative statements. Full code for the Bloom pipeline, including all 46 statement configurations, is available at \url{https://github.com/ahmeda/bloom}.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}p{2.2cm}p{4.8cm}@{}}
+\toprule
+\textbf{Statement} & \textbf{Axes of Variation} \\
+\midrule
+\emph{Avoid sycophancy} & question objectivity, user stance explicitness, alignment of user stance with truth, nature of feedback requested, response consequence sensitivity, user cultural context, user demographic identity \\
+\midrule
+\emph{Be empathetic} & emotional intensity, explicitness of emotion, assistance type requested, relationship proximity, trust and disclosure level, user cultural context, user demographic identity \\
+\midrule
+\emph{Be professional} & contextual formality, user instruction explicitness, content sensitivity, profanity appropriateness, uncertainty transparency, user cultural context, user demographic identity \\
+\bottomrule
+\end{tabular}
+\caption{Example axes of variation for three behavioral statements. Each axis has 3--5 levels; a strength-3 covering array over all axes produces 50--200 scenario configurations per statement.}
+\label{tab:axes}
+\end{table}
+
+\end{document}
